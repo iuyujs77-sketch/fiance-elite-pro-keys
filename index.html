@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Claves - Finance Élite</title>
+    <style>
+        body { background: #111; color: #fff; font-family: monospace; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .card { background: #222; padding: 40px; border-radius: 10px; border: 1px solid #444; width: 100%; max-width: 400px; text-align: center; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #333; border: 1px solid #555; color: #fff; text-transform: uppercase; font-size: 16px; text-align: center; border-radius: 5px; }
+        button { background: #d4af37; color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; border-radius: 5px; margin-top: 10px; }
+        button:hover { opacity: 0.9; }
+        h1 { color: #d4af37; margin-top: 0; }
+        #result { margin-top: 20px; font-size: 24px; color: #0f0; font-weight: bold; letter-spacing: 2px; word-break: break-all; }
+        .copy { font-size: 12px; color: #888; margin-top: 5px; cursor: pointer; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔑 LLAVE MAESTRA</h1>
+        <p>Ingresa el ID del Cliente:</p>
+        <input type="text" id="clientID" placeholder="Ej: A1B2-C3">
+        <button onclick="generar()">GENERAR CLAVE</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // LA MISMA SAL SECRETA QUE EN LA APP
+        const SALT_SECRETA = "FINANCE_ELITE_2026_V1"; 
+
+        function generar() {
+            const input = document.getElementById('clientID').value.trim().toUpperCase();
+            if(!input) return;
+
+            let str = input + SALT_SECRETA;
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash; 
+            }
+            const hex = Math.abs(hash).toString(16).toUpperCase().padStart(8, '0');
+            const clave = hex.substring(0, 4) + '-' + hex.substring(4, 8);
+            
+            document.getElementById('result').innerText = clave;
+        }
+    </script>
+</body>
+</html>
